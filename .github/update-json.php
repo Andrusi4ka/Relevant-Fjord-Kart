@@ -46,6 +46,8 @@ echo json_encode(
 		'tested'          => $readme['tested_up_to'],
 		'requires_php'    => $readme['requires_php'],
 		'last_updated'    => gmdate( 'Y-m-d H:i:s' ),
+		// Shown beside the update; from the tag, as it was in that version.
+		'icons'           => array( 'svg' => str_replace( 'https://github.com/', 'https://raw.githubusercontent.com/', $header( 'Update URI' ) ) . '/v' . $header( 'Version' ) . '/docs/icon.svg' ),
 		'sections'        => $readme['sections'],
 	),
 	JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE

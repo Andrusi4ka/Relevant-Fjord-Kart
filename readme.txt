@@ -47,6 +47,7 @@ Stoppestedene, innstillingene og alt annet utvidelsen har lagret i databasen, bl
 * Du får et spørsmål før du forlater en side med endringer som ikke er lagret.
 * Oppdateringer kommer rett i WordPress, under Utvidelser.
 * Når du sletter utvidelsen, slettes også stoppestedene og innstillingene. Bildene i mediebiblioteket blir værende.
+* Eget ikon i menyen og ved oppdateringer.
 * Kartet laster raskere: Filene er omtrent halvert.
 
 = 1.2.0 =

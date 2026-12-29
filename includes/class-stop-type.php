@@ -25,13 +25,20 @@ class Stop_Type {
 				'labels'        => self::labels(),
 				'public'        => false,
 				'show_ui'       => true,
-				'menu_icon'     => 'dashicons-location-alt',
+				'menu_icon'     => self::menu_icon(),
 				'menu_position' => 21,
 				'supports'      => array( 'title', 'thumbnail', 'page-attributes' ),
 				'map_meta_cap'  => true,
 				'capabilities'  => self::capabilities(),
 			)
 		);
+	}
+
+	/** One color: WordPress paints it in the admin's scheme. */
+	private static function menu_icon() {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- the plugin's own file.
+		$svg = is_admin() ? (string) file_get_contents( RELEVANT_FJORD_KART_DIR . 'assets/menu-icon.svg' ) : '';
+		return 'data:image/svg+xml;base64,' . base64_encode( $svg );
 	}
 
 	/** Every action on a stop needs the plugin's own capability. */

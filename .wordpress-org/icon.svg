@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Relevant Fjord Kart: a fjord from above, a boat on its route, and the stop it is heading for. -->
+  <style>
+    .boat { offset-path: path("M92 232C92 196 160 190 152 154 147 134 138 130 138 118"); offset-rotate: auto 90deg; offset-distance: 30%; animation: rfk-sail 8s ease-in-out infinite; }
+    @keyframes rfk-sail { 0% { offset-distance: 16%; opacity: 0; } 5% { offset-distance: 16%; opacity: 1; } 60%, 92% { offset-distance: 66%; opacity: 1; } 97%, 100% { offset-distance: 66%; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .boat { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0e8"/><stop offset="1" stop-color="#2f8db8"/></linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14506f"/><stop offset="1" stop-color="#0a2c42"/></linearGradient>
+    <clipPath id="tile"><rect width="256" height="256" rx="56"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="url(#sea)"/>
+    <g fill="url(#land)" stroke="#c9eaf5" stroke-width="10" stroke-linejoin="round" paint-order="stroke">
+      <path d="M-20 -20H72C80 6 58 22 64 44 70 64 88 70 82 92 76 112 56 112 58 134 60 152 74 156 68 174 60 196 34 196 34 222 34 240 44 254 40 276H-20Z"/>
+      <path d="M276 -20H204C196 4 216 18 212 42 208 62 192 70 196 92 200 114 220 120 214 144 208 166 186 170 180 194 174 218 162 240 170 276H276Z"/>
+    </g>
+    <path d="M92 232C92 196 160 190 152 154 147 134 138 130 138 118" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 16"/>
+    <path d="M138 122C116 94 102 81 102 61a36 36 0 0 1 72 0C174 81 160 94 138 122Z" fill="#ffc24b"/>
+    <circle cx="138" cy="61" r="13" fill="#0a2c42"/>
+    <path class="boat" d="M0 -31C14 -15 16 6 14 25H-14C-16 6 -14 -15 0 -31Z" fill="#fff" stroke="#0a2c42" stroke-width="7" stroke-linejoin="round"/>
+  </g>
+</svg>
