@@ -18,6 +18,8 @@ class Admin {
 		Stop_Editor::init();
 		Stop_Saver::init();
 		Settings_Page::init();
+		Design_Settings::init();
+		Color_Picker::init();
 		Whats_New::init();
 		Plugin_Row::init();
 	}

@@ -6,6 +6,8 @@
  */
 
 use Relevant\FjordKart\Changelog;
+use Relevant\FjordKart\Color;
+use Relevant\FjordKart\Design;
 use Relevant\FjordKart\Map_Area;
 use Relevant\FjordKart\Updates;
 
@@ -22,6 +24,8 @@ $release = function ( $url ) {
 	return Updates::only_own_releases( (object) array( 'download_url' => $url ) );
 };
 $log     = Changelog::parse( "== Changelog ==\r\n\r\n= 1.10.0 =\r\n* a\r\n* b\r\n\r\n= 1.9.0 =\r\n* c\r\n" );
+$plain   = Design::sanitize( array() );
+$chosen  = Design::sanitize( array( 'sea' => '#FF0000', 'land' => 'red;}', 'heading' => '900', 'body' => '-3', 'case' => 'x', 'text' => array( 'a' ) ) );
 
 $tests = array(
 	'changelog is read'                 => array( '1.10.0' => array( 'a', 'b' ), '1.9.0' => array( 'c' ) ) === $log,
@@ -29,6 +33,15 @@ $tests = array(
 	'nothing newer'                     => array() === Changelog::after( $log, '1.10.0' ),
 	'no changelog'                      => array() === Changelog::parse( 'text' ),
 	'the readme has a changelog'        => (bool) Changelog::all(),
+	'nothing chosen, nothing written'   => '' === Design::style( $plain ) && array() === Design::classes( $plain ),
+	'a chosen colour is written'        => 0 === strpos( Design::style( $chosen ), '--fjk-sea:#ff0000;--fjk-land:#ffffff;' ),
+	'wrong values get the default'      => '#ffffff' === $chosen['land'] && '#29495b' === $chosen['text'] && '' === $chosen['case'],
+	'sizes stay within the limits'      => 48 === $chosen['heading'] && 0 === $chosen['body'],
+	'a see-through colour'              => 'rgba(255,0,0,0.5)' === Design::sanitize( array( 'sea' => 'RGBA(255, 0, 0, 0.5)' ) )['sea'],
+	'no other colour text'              => '' === Color::sanitize( 'rgba(256,0,0,0.5)' ) . Color::sanitize( 'rgba(1,1,1,2)' ) . Color::sanitize( "#ffffff\n" ) . Color::sanitize( 'red;}' ),
+	'only the tabs chosen'              => '--fjk-tabs:#dddddd;' === Design::style( Design::sanitize( array( 'tabs' => '#dddddd' ) ) ),
+	'white names on dark tabs'          => '--fjk-tabs:#0a2c42;--fjk-tabs-text:#ffffff;' === Design::style( Design::sanitize( array( 'tabs' => '#0a2c42' ) ) ) && ! Color::is_dark( 'rgba(0,0,0,0.2)' ),
+	'a size for one screen'             => array( 'fjk-has-body-mobile' ) === Design::classes( Design::sanitize( array( 'body_mobile' => '15' ) ) ) && '--fjk-body-mobile:15px;' === Design::style( Design::sanitize( array( 'body_mobile' => '15' ) ) ),
 	'inside the map'                    => Map_Area::contains( '59.9081', '5.0673' ),
 	'outside the map'                   => ! Map_Area::contains( '58.9', '5.7' ),
 	'coordinates missing'               => ! Map_Area::contains( '', '' ),

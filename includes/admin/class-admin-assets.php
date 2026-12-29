@@ -17,7 +17,7 @@ class Admin_Assets {
 	const PARTS = array(
 		Screen::LIST_VIEW => array( array( 'list' ), array() ),
 		Screen::EDITOR    => array( array( 'editor' ), array( 'picker-map', 'picker', 'unsaved' ) ),
-		Screen::SETTINGS  => array( array( 'settings' ), array( 'shortcode-builder', 'unsaved' ) ),
+		Screen::SETTINGS  => array( array( 'settings', 'design-fields' ), array( 'shortcode-builder', 'color', 'design', 'sizes', 'color-picker', 'unsaved' ) ),
 	);
 
 	public static function init() {

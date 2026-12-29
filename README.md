@@ -10,6 +10,7 @@ An interactive sea map of Sunnhordland, Norway, for WordPress: choose a stop, an
 ![A stop in its editor: click in the map to place it](docs/screenshot-2.png)
 ![The list of stops](docs/screenshot-3.png)
 ![Settings: the shortcode and who has access](docs/screenshot-4.png)
+![Settings: colours and text, with a preview](docs/screenshot-5.png)
 
 ## Use
 
@@ -23,11 +24,12 @@ Deleting the plugin removes its stops and settings. Pictures stay in the media l
 
 | Folder | What is in it |
 | --- | --- |
-| `includes/` | One class per file: the stops, access, the shortcode, updates |
+| `includes/` | One class per file: the stops, access, the look, the shortcode, updates |
 | `includes/admin/` | The admin screens |
 | `templates/` | HTML only |
 | `assets/js/map/`, `assets/js/admin/` | The map on the page and the admin scripts |
 | `assets/data/` | The coast and the routes, generated |
+| `assets/vendor/pickr/` | [Pickr](https://github.com/Simonwep/pickr) 1.9.1 (MIT), the colour picker in the admin, unchanged |
 | `beacon/`, `vendor/` | Shared with Relevant's other plugins, unchanged |
 
 Tests: `php tests/run.php`. A release is made by pushing a tag `vX.Y.Z` that matches the version in the main file and in `readme.txt`.

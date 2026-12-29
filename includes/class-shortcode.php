@@ -45,6 +45,7 @@ class Shortcode {
 				'stops'  => $stops,
 				'active' => self::active_index( $stops, sanitize_title( $atts['start'] ) ),
 				'full'   => 'full' === $atts['bredde'],
+				'design' => Design::get(),
 			)
 		);
 		// Without line breaks, or wpautop in the theme adds paragraphs.

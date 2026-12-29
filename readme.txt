@@ -4,7 +4,7 @@ Tags: map, boat, routes, norway, shortcode
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,7 @@ Fjord Kart viser et kart over kysten i Sunnhordland. Gjesten velger et stoppeste
 
 * Sett inn kartet med kortkoden `[fjord_kart]`. Velg bredde og startsted under Fjord Kart → Innstillinger.
 * Rediger stoppestedene i admin: bilde, tekst, tur, rutelinje og plassering. Klikk i kartet for å flytte punktet.
+* Velg farger (også gjennomsiktige), bokstaver og tekststørrelse for datamaskin, nettbrett og mobil, med forhåndsvisning.
 * Velg hvilke roller som har tilgang.
 * Kartet ligger i utvidelsen. Det trenger ingen nøkkel og henter ingenting fra andre nettsteder.
 * Fungerer med alle temaer, og tar skriften fra temaet.
@@ -24,7 +25,7 @@ Kystlinje: © OpenStreetMap-bidragsytere (ODbL). Rutene er skjematiske og ikke f
 
 Rapport til Relevant: Én gang i døgnet, og når en av utvidelsene fra Relevant blir installert, oppdatert, slått av eller på eller slettet, sender nettstedet dette til Relevant AS: adressen, versjonene av WordPress og PHP, versjonen av utvidelsen og en eventuell nyere versjon, hvor mange brukere i hver rolle som har tilgang, og rollen (aldri navnet) til den som gjorde endringen. Det sender også det utvidelsen sier om seg selv: beskrivelse, utvikler, krav, siste endringer og bildene i README. Slik vet Relevant hvor noe må rettes. Relevant kan be nettstedet om å rapportere eller oppdatere utvidelsen. Ingenting av dette kjører på nettstedets egne sider.
 
-Oppdateringer kommer fra GitHub og vises under Utvidelser som vanlig. Bruker [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) (MIT).
+Oppdateringer kommer fra GitHub og vises under Utvidelser som vanlig. Bruker [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) (MIT). Fargevelgeren er [Pickr](https://github.com/Simonwep/pickr) (MIT).
 
 == Installation ==
 
@@ -39,6 +40,13 @@ Oppdateringer kommer fra GitHub og vises under Utvidelser som vanlig. Bruker [Pl
 Stoppestedene, innstillingene og alt annet utvidelsen har lagret i databasen, blir slettet. Bildene blir liggende i mediebiblioteket. Hvis du bare deaktiverer den, slettes ingenting.
 
 == Changelog ==
+
+= 1.4.0 =
+* Utseende: Velg farger for sjø, land, rute, båt, tekst og bakgrunnen i fanene under Innstillinger, med forhåndsvisning.
+* Fargevelgeren har gjennomsiktighet, pipette og en knapp for standardfargen.
+* Velg størrelse på overskrift og tekst for datamaskin, nettbrett og mobil, og om overskriften skal ha store bokstaver.
+* Du får en advarsel hvis fargene gjør kartet vanskelig å lese.
+* Kart uten egne valg ser ut som før.
 
 = 1.3.0 =
 * Nytt navn: Relevant Fjord Kart. Kortkoden er den samme.

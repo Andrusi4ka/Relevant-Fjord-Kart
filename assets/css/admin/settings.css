@@ -17,7 +17,28 @@
 .fjka-builder select { width: 100%; max-width: none; min-height: 40px; margin: 0; }
 .fjka-roles fieldset { display: grid; gap: 10px; margin: 16px 0 20px; }
 .fjka-roles .fjka-check span { margin-left: 6px; color: var(--fjka-muted); }
+.fjka-help section.fjka-design { grid-template-columns: 340px minmax(0, 1fr); gap: 40px; align-items: start; }
+.fjka-design fieldset { display: grid; gap: 10px; margin: 20px 0 0; }
+.fjka-design legend { margin-bottom: 10px; color: var(--fjka-deep); font-size: 14px; font-weight: 600; }
+.fjka-color, .fjka-case { display: flex; align-items: center; gap: 12px; }
+.fjka-color > span, .fjka-case span { flex: 1; }
+.fjka-case select { width: 172px; min-height: 36px; margin: 0; }
+.fjka-design h2 + p { margin-top: 8px; }
+.fjka-size-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.fjka-size input { width: 100%; min-height: 36px; margin: 0; }
+.fjka-size input[hidden] { display: none; }
+.fjka-preview > .fjka-devices { margin-bottom: 12px; }
+.fjka-preview[data-screen="_mobile"] .fjk { max-width: 375px; }
+.fjka-warnings { margin: 0; color: var(--fjka-error); font-weight: 600; }
+.fjka-warnings:empty { display: none; }
+.fjka-help .fjka-actions { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.fjka-preview > p { margin-top: 10px; color: var(--fjka-muted); font-size: 13px; }
+.fjka-preview .fjk .fjk-chart { height: 380px; }
+.fjka-preview .fjk .fjk-card img { aspect-ratio: 16 / 7; min-height: 0; }
 
+@media (max-width: 1100px) {
+	.fjka-help section.fjka-design { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 782px) {
 	.fjka-help section, .fjka-help section.fjka-builder, .fjka-help dl { grid-template-columns: minmax(0, 1fr); }
 	.fjka-help dl { gap: 2px; }

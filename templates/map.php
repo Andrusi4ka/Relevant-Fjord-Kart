@@ -1,16 +1,21 @@
 <?php
 /**
- * The map on a page: stops (posts), active (index), full (bool).
+ * The map on a page: stops (posts), active (index), full (bool),
+ * design (Design::get()).
  *
  * @package Relevant_Fjord_Kart
  * @var array $view
  */
 
+use Relevant\FjordKart\Design;
 use Relevant\FjordKart\View;
 
 defined( 'ABSPATH' ) || exit;
+
+$classes = array_merge( array( 'fjk' ), $view['full'] ? array( 'alignfull' ) : array(), Design::classes( $view['design'] ) );
+$style   = Design::style( $view['design'] );
 ?>
-<div class="fjk<?php echo $view['full'] ? ' alignfull' : ''; ?>">
+<div class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"<?php echo $style ? ' style="' . esc_attr( $style ) . '"' : ''; ?>>
 	<div class="fjk-tabs" role="group" aria-label="Velg stoppested">
 		<?php foreach ( $view['stops'] as $i => $stop ) : ?>
 			<button type="button" aria-pressed="<?php echo $i === $view['active'] ? 'true' : 'false'; ?>"><?php echo esc_html( get_the_title( $stop ) ); ?></button>

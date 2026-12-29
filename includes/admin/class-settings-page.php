@@ -1,6 +1,6 @@
 <?php
 /**
- * Fjord Kart → Innstillinger: the shortcode, who has access, and how it works.
+ * Fjord Kart → Innstillinger: the shortcode, the look, who has access, and how it works.
  *
  * @package Relevant_Fjord_Kart
  */
@@ -8,6 +8,7 @@
 namespace Relevant\FjordKart\Admin;
 
 use Relevant\FjordKart\Access;
+use Relevant\FjordKart\Design;
 use Relevant\FjordKart\Stop_Type;
 use Relevant\FjordKart\Stops;
 use Relevant\FjordKart\View;
@@ -49,6 +50,7 @@ class Settings_Page {
 		echo '<div class="wrap fjka-help"><h1>Innstillinger</h1>';
 		settings_errors();
 		View::show( 'admin/settings-shortcode', array( 'stops' => Stops::published() ) );
+		View::show( 'admin/settings-design', array( 'design' => Design::get() ) );
 		// Only those who manage the site decide who has access.
 		if ( current_user_can( Access::MANAGE ) ) {
 			View::show( 'admin/settings-roles' );

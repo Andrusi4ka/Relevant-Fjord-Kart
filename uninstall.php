@@ -25,7 +25,7 @@ require_once __DIR__ . '/beacon/load.php';
 
 	$uninstall_site = function () use ( $delete_stops ) {
 		$delete_stops();
-		foreach ( array( 'fjk_seeded', 'relevant_fjord_kart_roles', 'relevant_fjord_kart_version', 'relevant_fjord_kart_updated_from' ) as $option ) {
+		foreach ( array( 'fjk_seeded', 'relevant_fjord_kart_roles', 'relevant_fjord_kart_design', 'relevant_fjord_kart_version', 'relevant_fjord_kart_updated_from' ) as $option ) {
 			delete_option( $option );
 		}
 		// Last: tells the centre, and removes what the beacon stored.

@@ -65,6 +65,7 @@ defined( 'ABSPATH' ) || exit;
 	<dl>
 		<dt>Kortkoden vises som tekst</dt><dd>Sjekk at utvidelsen Fjord Kart er aktivert, og at anførselstegnene i kortkoden er rette (").</dd>
 		<dt>Punktet mangler i kartet</dt><dd>Åpne stoppestedet og klikk i kartet for å plassere punktet på nytt.</dd>
+		<dt>Fargene endres ikke</dt><dd>Sjekk at temaet ikke har egen CSS for kartet, og tøm mellomlageret (cache).</dd>
 		<dt>Endringen vises ikke</dt><dd>Tøm mellomlageret (cache) på nettstedet og last siden på nytt.</dd>
 		<dt>Du trenger en ny rutelinje</dt><dd>Nye linjer og et større kartområde må legges inn av utvikleren.</dd>
 	</dl>

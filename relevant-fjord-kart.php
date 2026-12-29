@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Relevant Fjord Kart
  * Description:       Interaktivt sjøkart over Sunnhordland med stoppesteder og båtruter. Settes inn med kortkoden [fjord_kart].
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Relevant AS
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RELEVANT_FJORD_KART_VERSION', '1.3.0' );
+define( 'RELEVANT_FJORD_KART_VERSION', '1.4.0' );
 define( 'RELEVANT_FJORD_KART_FILE', __FILE__ );
 define( 'RELEVANT_FJORD_KART_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RELEVANT_FJORD_KART_REPOSITORY', 'https://github.com/Andrusi4ka/Relevant-Fjord-Kart/' );
