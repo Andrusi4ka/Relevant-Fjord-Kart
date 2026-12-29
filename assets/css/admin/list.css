@@ -1,0 +1,25 @@
+/* The list of stops. */
+.post-type-fjk_stoppested .wp-list-table { border-color: var(--fjka-shore); }
+.post-type-fjk_stoppested .wp-list-table.striped > tbody > tr { background: #fff; }
+.post-type-fjk_stoppested .wp-list-table > tbody > tr:hover { background: #f3f9fb; }
+.post-type-fjk_stoppested .wp-list-table > tbody > tr:not(:last-child) > * { border-bottom: 1px solid var(--fjka-shallow); }
+.post-type-fjk_stoppested .wp-list-table > tbody > tr > * { padding-top: 12px; padding-bottom: 12px; }
+.post-type-fjk_stoppested .row-title { font-size: 15px; }
+.post-type-fjk_stoppested .column-fjk_bilde { width: 120px; }
+.post-type-fjk_stoppested .column-title { width: 24%; }
+.post-type-fjk_stoppested .column-fjk_kart { width: 180px; }
+.post-type-fjk_stoppested .column-fjk_order { width: 100px; }
+.column-fjk_bilde img, .fjka-noimg { display: block; width: 108px; height: 72px; border-radius: 4px; object-fit: cover; }
+.fjka-noimg { display: grid; place-items: center; background: var(--fjka-shallow); color: var(--fjka-muted); }
+.column-fjk_tur b { display: block; font-weight: 600; color: var(--fjka-deep); }
+.column-fjk_tur span { color: var(--fjka-muted); }
+.fjka-state { display: inline-flex; align-items: center; gap: 8px; }
+.fjka-state::before { content: ""; flex: none; width: 9px; height: 9px; border: 3px solid var(--fjka-fjord); border-radius: 50%; }
+.fjka-state.is-route::before { background: var(--fjka-accent); border-color: var(--fjka-deep); }
+.fjka-state.is-missing { color: #a3281e; font-weight: 600; }
+.fjka-state.is-missing::before { border-color: #a3281e; }
+
+@media (max-width: 782px) {
+	.post-type-fjk_stoppested .wp-list-table .column-fjk_bilde::before { display: none !important; }
+	.post-type-fjk_stoppested .column-title, .post-type-fjk_stoppested .column-fjk_kart, .post-type-fjk_stoppested .column-fjk_order { width: auto; }
+}

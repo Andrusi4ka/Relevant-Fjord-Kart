@@ -1,0 +1,38 @@
+/* The editor of a stop. */
+#fjk .inside { margin: 0; padding: 0; }
+.fjka-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; padding: 20px; }
+.fjka-form p, .fjka-side p { margin: 0; }
+.fjka-wide { grid-column: 1 / -1; }
+.fjka-form label, .fjka-side label { display: block; margin-bottom: 6px; color: var(--fjka-deep); font-weight: 600; }
+.fjka-form input, .fjka-form textarea, .fjka-side input, .fjka-side select { width: 100%; max-width: none; margin: 0; }
+.fjka-form input, .fjka-side input, .fjka-side select { min-height: 40px; }
+.fjka-form textarea { padding: 10px 12px; line-height: 1.6; }
+.fjka-place { display: grid; grid-template-columns: 270px minmax(0, 1fr); border-top: 1px solid var(--fjka-shore); }
+.fjka-side { display: grid; align-content: start; gap: 16px; padding: 20px; }
+.fjka-side h3 { margin: 0; color: var(--fjka-deep); font-size: 15px; }
+.fjka-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fjka-status { color: #a3281e; font-weight: 600; }
+.fjka-status:empty { display: none; }
+html:not(.fjka-on) .fjka-js { display: none; }
+html:not(.fjka-on) .fjka-place { grid-template-columns: 1fr; }
+.fjka-map { position: relative; min-height: 440px; overflow: hidden; background: var(--fjka-sea); }
+.fjka-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; user-select: none; }
+.fjka-course { fill: none; stroke: var(--fjka-deep); stroke-linecap: round; stroke-linejoin: round; }
+.fjka-map circle, .fjka-map text { pointer-events: none; }
+.fjka-map g circle { fill: #fff; stroke: var(--fjka-fjord); }
+.fjka-map .fjka-pin { fill: var(--fjka-accent); stroke: var(--fjka-deep); }
+.fjka-map text { fill: var(--fjka-deep); stroke: #fff; paint-order: stroke; stroke-linejoin: round; }
+.fjka-map .fjka-isle { fill: #55788b; }
+.fjka-zoom { position: absolute; top: 12px; right: 12px; display: grid; gap: 4px; }
+.fjka-zoom button { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 6px; background: var(--fjka-deep); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.fjka-zoom button:hover { background: var(--fjka-fjord); }
+.fjka-zoom button:disabled { background: #fff; color: #7b929e; box-shadow: inset 0 0 0 1px var(--fjka-shore); cursor: default; }
+.fjka-map small { position: absolute; left: 0; bottom: 0; padding: 4px 10px; background: rgb(255 255 255 / .85); }
+
+@media (max-width: 1100px) {
+	.fjka-place { grid-template-columns: 1fr; }
+}
+@media (max-width: 782px) {
+	.fjka-form { grid-template-columns: minmax(0, 1fr); }
+	.fjka-map { min-height: 360px; }
+}

@@ -1,0 +1,10 @@
+/* The window with the changes after an update. */
+.fjka-news { width: min(560px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 64px)); padding: 0; border: 0; border-radius: 8px; color: #29495b; }
+.fjka-news[open] { display: flex; flex-direction: column; }
+.fjka-news::backdrop { background: rgb(10 44 66 / .6); }
+.fjka-news h2 { margin: 0; padding: 22px 28px; background: var(--fjka-sea); color: var(--fjka-deep); font-size: 20px; line-height: 1.3; }
+.fjka-news-body { overflow-y: auto; padding: 4px 28px; }
+.fjka-news h3 { margin: 20px 0 8px; color: var(--fjka-deep); font-size: 15px; }
+.fjka-news ul { margin: 0 0 20px 18px; list-style: disc; }
+.fjka-news li { margin: 0 0 6px; font-size: 14px; line-height: 1.6; }
+.fjka-news-foot { margin: 0; padding: 16px 28px; border-top: 1px solid var(--fjka-shore); text-align: right; }
