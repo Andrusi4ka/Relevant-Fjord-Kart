@@ -21,7 +21,8 @@
 	function addSamples() {
 		preview.querySelectorAll( '.fjk-text' ).forEach( ( text ) => {
 			if ( ! text.querySelector( '.fjk-button' ) ) {
-				text.insertAdjacentHTML( 'beforeend', '<div class="fjk-button-row"><a href="#"><span>Eksempel på knapp</span></a></div>' );
+				text.insertAdjacentHTML( 'beforeend', '<div class="fjk-button-row"><a href="#"><span></span></a></div>' );
+				text.lastElementChild.querySelector( 'span' ).textContent = window.relevantFjordKart.t( 'Eksempel på knapp' );
 			}
 		} );
 		// The buttons are for looking at here: a click must not leave the page.

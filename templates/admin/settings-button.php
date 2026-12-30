@@ -47,8 +47,8 @@ $colors  = array(
 );
 ?>
 <fieldset class="fjka-button" data-icons="<?php echo esc_attr( wp_json_encode( $icons ) ); ?>" data-text-colors="<?php echo esc_attr( wp_json_encode( Button::TEXT_COLORS ) ); ?>">
-	<legend>Knapp</legend>
-	<p class="description">Felles for alle stoppesteder. Tekst og lenke fyller du ut på hvert stoppested.</p>
+	<legend><?php esc_html_e( 'Knapp', 'relevant-fjord-kart' ); ?></legend>
+	<p class="description"><?php esc_html_e( 'Felles for alle stoppesteder. Tekst og lenke fyller du ut på hvert stoppested.', 'relevant-fjord-kart' ); ?></p>
 	<?php
 	foreach ( $choices as $name => $choice ) {
 		list( $template, $label, $names ) = $choice;
@@ -61,5 +61,5 @@ $colors  = array(
 		View::show( 'admin/color-field', array( 'name' => $name, 'label' => $colors[ $name ], 'value' => $design[ $name ], 'default' => $default ) );
 	}
 	?>
-	<p class="description">Stor og Ekstra stor gjelder datamaskin. På nettbrett og mobil er knappen vanlig stor.</p>
+	<p class="description"><?php esc_html_e( 'Stor og Ekstra stor gjelder datamaskin. På nettbrett og mobil er knappen vanlig stor.', 'relevant-fjord-kart' ); ?></p>
 </fieldset>

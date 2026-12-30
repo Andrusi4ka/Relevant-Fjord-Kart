@@ -4,7 +4,7 @@ Tags: map, boat, routes, norway, shortcode
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,9 +38,25 @@ Oppdateringer kommer fra GitHub og vises under Utvidelser som vanlig. Bruker [Pl
 
 = Hva skjer når jeg sletter utvidelsen? =
 
-Stoppestedene, innstillingene og alt annet utvidelsen har lagret i databasen, blir slettet. Bildene blir liggende i mediebiblioteket. Hvis du bare deaktiverer den, slettes ingenting.
+Stoppestedene, turene, innstillingene og alt annet utvidelsen har lagret i databasen, blir slettet. Bildene blir liggende i mediebiblioteket. Hvis du bare deaktiverer den, slettes ingenting.
 
 == Changelog ==
+
+= 1.7.0 =
+* Språk: Velg norsk eller ukrainsk for Fjord Kart i admin, under Innstillinger → Språk. Valget gjelder bare deg.
+* Turer: Redigeringen er delt i fire steg, med hjelp og kart.
+* Ruten tegnes av seg selv langs vannet når du velger stopp. Dra i linjen for å endre den.
+* Søk opp stopp, dra dem i rekkefølge, og legg til nye steder ved å klikke i kartet.
+* En ny tur kommer sist i listen.
+
+= 1.6.1 =
+* Turer: Velg for nettbrett og mobil om knappene står på flere linjer eller på én linje med rulling, under Innstillinger → Utseende → Turer.
+
+= 1.6.0 =
+* Turer: Vis turene fra en havn med kart, bilder av stoppene og knapp, med kortkoden `[fjord_turer havn="leirvik"]`.
+* Rediger turene i admin under Turer: bilde, tekst, stopp, rutelinje og knapp.
+* Et stoppested kan brukes bare i turkartene.
+* Knappen vises også før lenken er klar. Bare teksten må fylles ut.
 
 = 1.5.0 =
 * Knapp: Hvert stoppested kan ha en knapp med egen tekst og lenke, også til en ny fane.

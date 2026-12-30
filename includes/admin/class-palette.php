@@ -31,7 +31,12 @@ class Palette {
 
 	/** @return array #rrggbb => name. */
 	public static function colors() {
-		$colors = self::woodmart() + self::theme() + self::BASIC;
+		$colors = self::woodmart() + self::theme() + array_map(
+			function ( $name ) {
+				return translate( $name, 'relevant-fjord-kart' );
+			},
+			self::BASIC
+		);
 		unset( $colors[''] );
 		return $colors;
 	}
@@ -55,7 +60,7 @@ class Palette {
 		foreach ( array_intersect_key( self::WOODMART, $options ) as $key => $name ) {
 			$value = is_array( $options[ $key ] ) ? $options[ $key ] + array( 'idle' => '' ) : array( 'idle' => $options[ $key ] );
 
-			$colors[ Color::sanitize( $value['idle'] ) ] = $name;
+			$colors[ Color::sanitize( $value['idle'] ) ] = translate( $name, 'relevant-fjord-kart' );
 		}
 		return $colors;
 	}

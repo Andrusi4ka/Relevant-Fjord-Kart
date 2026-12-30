@@ -22,7 +22,7 @@
 		const button = result.querySelector( '[data-copy]' );
 		result.querySelector( 'code' ).textContent = code;
 		button.dataset.copy = code;
-		button.setAttribute( 'aria-label', `Kopier ${ code }` );
+		button.setAttribute( 'aria-label', `${ window.relevantFjordKart.t( 'Kopier' ) } ${ code }` );
 	}
 
 	start.addEventListener( 'change', update );

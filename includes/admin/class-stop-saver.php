@@ -44,6 +44,7 @@ class Stop_Saver {
 				'knapp' => sanitize_text_field( self::posted( 'knapp' ) ),
 				'lenke' => esc_url_raw( trim( self::posted( 'lenke' ) ) ),
 				'fane'  => '1' === self::posted( 'fane' ) ? '1' : '',
+				'skjult' => '1' === self::posted( 'skjult' ) ? '1' : '',
 			)
 		);
 	}

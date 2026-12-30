@@ -44,7 +44,7 @@
 			const field = input.closest( '.fjka-color' );
 			input.dataset.shown = input.value || followed();
 			field.querySelector( '.fjka-swatch span' ).style.setProperty( '--chosen', input.dataset.shown );
-			field.querySelector( 'code' ).textContent = input.value || 'Følger sjøen';
+			field.querySelector( 'code' ).textContent = input.value || ns.t( 'Følger sjøen' );
 		} );
 	}
 
@@ -79,7 +79,7 @@
 	function warn( shown ) {
 		warnings.replaceChildren( ...problems( shown ).map( ( message ) => {
 			const item = document.createElement( 'li' );
-			item.textContent = message;
+			item.textContent = ns.t( message );
 			return item;
 		} ) );
 	}

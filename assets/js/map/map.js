@@ -171,8 +171,12 @@
 		}
 	}
 
+	ns.FjordMap = FjordMap;
+	ns.PORTS = PORTS;
+	ns.isStill = isStill;
+
 	function startAll( scope ) {
-		scope.querySelectorAll( '.fjk:not(.fjk-ready)' ).forEach( ( root ) => new FjordMap( root ) );
+		scope.querySelectorAll( '.fjk:not(.fjk-ready):not(.fjk-tours)' ).forEach( ( root ) => new FjordMap( root ) );
 	}
 
 	if ( document.readyState === 'loading' ) {

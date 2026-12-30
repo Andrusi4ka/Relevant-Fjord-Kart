@@ -1,0 +1,65 @@
+/* The editor of a tour: numbered steps, the stops and the map. */
+#fjk-tur .inside { counter-reset: step; }
+.fjka-seen { margin: 0; padding: 14px 20px; border-bottom: 1px solid var(--fjka-shore); }
+.fjka-step { padding: 24px 20px; border-bottom: 1px solid var(--fjka-shore); counter-increment: step; }
+.fjka-step h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; color: var(--fjka-deep); font-size: 17px; }
+.fjka-step h3::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--fjka-deep); color: #fff; font-size: 15px; }
+.fjka-step h3 span { padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+.fjka-step .fjka-ready { background: #d8f0df; color: #14532d; }
+.fjka-step .fjka-missing { background: var(--fjka-shallow); color: var(--fjka-muted); }
+.fjka-step .fjka-lead { max-width: 70ch; margin: 8px 0 18px; font-size: 14px; }
+.fjka-step .fjka-form { padding: 0; }
+.fjka-step .description { display: block; margin-top: 6px; color: var(--fjka-muted); }
+.fjka-done { margin: 0; padding: 20px; background: var(--fjka-shallow); color: var(--fjka-deep); font-size: 14px; }
+
+.fjka-route { display: grid; grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 20px; }
+.fjka-nojs label, .fjka-search label { display: block; margin-bottom: 6px; color: var(--fjka-deep); font-weight: 600; }
+.fjka-nojs textarea { width: 100%; }
+.fjka-on .fjka-nojs { display: none; }
+
+.fjka-stop-list { max-height: 440px; margin: 0 0 16px; padding: 0; overflow-y: auto; list-style: none; counter-reset: stop; }
+.fjka-stop-list:empty { display: none; }
+.fjka-stop-list li { display: flex; align-items: center; gap: 4px; margin: 0; padding: 6px 4px; border-bottom: 1px solid var(--fjka-shallow); background: #fff; counter-increment: stop; }
+.fjka-stop-list li.is-held { background: var(--fjka-shallow); }
+.fjka-stop-list li > div { flex: 1; min-width: 0; }
+.fjka-stop-list small { display: block; color: var(--fjka-muted); font-size: 12px; }
+.fjka-stop-list small .button-link { font-size: inherit; }
+.fjka-stop-list .is-missing small { color: var(--fjka-error); }
+.fjka-grip { padding: 8px 6px; color: var(--fjka-muted); cursor: grab; touch-action: none; user-select: none; }
+.is-held .fjka-grip { cursor: grabbing; }
+.fjka-stop-name { padding: 0; border: 0; background: none; color: var(--fjka-deep); font: inherit; font-weight: 600; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.fjka-stop-name::before { content: counter(stop) ". "; font-weight: 400; }
+.fjka-stop-name:hover { text-decoration: underline; }
+.fjka-stop-list li > button { flex: none; width: 28px; height: 32px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--fjka-fjord); font-size: 16px; line-height: 1; cursor: pointer; }
+.fjka-stop-list li > button:hover { background: var(--fjka-shallow); }
+.fjka-stop-list li > button:disabled { background: none; color: #a7b8c1; cursor: default; }
+.fjka-stop-list li > .fjka-remove { color: var(--fjka-error); font-size: 20px; }
+
+.fjka-search { position: relative; margin-bottom: 12px; }
+.fjka-search input { width: 100%; min-height: 40px; margin: 0; }
+#fjka-found { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; max-height: 330px; margin: 4px 0 0; padding: 4px; overflow-y: auto; border-radius: 6px; background: #fff; box-shadow: 0 6px 24px rgb(10 44 66 / .28); list-style: none; }
+#fjka-found li { margin: 0; padding: 9px 10px; border-radius: 4px; cursor: pointer; overflow-wrap: anywhere; }
+#fjka-found li:hover, #fjka-found [aria-selected="true"] { background: var(--fjka-shallow); }
+#fjka-found .is-new { color: var(--fjka-fjord); font-weight: 600; }
+
+.fjka-route .fjka-map { height: 500px; border-radius: 6px; }
+.fjka-route .fjka-map > svg { cursor: grab; }
+.fjka-route .fjka-map > svg[data-on="line"], .fjka-route .fjka-map > svg[data-on="point"] { cursor: move; }
+.fjka-route .is-asking > svg, .fjka-route .is-asking > svg[data-on] { cursor: crosshair; }
+.fjka-map .fjka-through circle { fill: #fff; stroke: #c2410c; }
+.fjka-task { position: absolute; z-index: 1; top: 12px; left: 12px; right: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 10px 14px; border-radius: 6px; background: var(--fjka-deep); color: #fff; font-size: 14px; font-weight: 600; }
+.fjka-task[hidden], .fjka-return[hidden], .fjka-route-foot [hidden] { display: none; }
+.fjka-route-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.fjka-route-status { flex: 1 1 180px; margin: 0; color: var(--fjka-deep); font-weight: 600; }
+.fjka-step #postimagediv .inside { margin: 0; padding: 0; }
+.fjka-step #postimagediv img { max-width: min(100%, 360px); height: auto; border-radius: 6px; }
+.fjka-stops :focus-visible, .fjka-route-foot :focus-visible { outline: 3px solid var(--fjka-fjord); outline-offset: 1px; box-shadow: none; }
+
+@media (max-width: 1100px) {
+	.fjka-route { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 782px) {
+	.fjka-step { padding: 20px 14px; }
+	.fjka-route .fjka-map { height: 380px; }
+	.fjka-stop-list li > button { width: 40px; height: 40px; }
+}

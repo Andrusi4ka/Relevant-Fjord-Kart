@@ -20,7 +20,7 @@ class Header {
 	public static function render() {
 		$screen = Screen::current();
 		if ( $screen ) {
-			View::show( 'admin/header', array( 'on_settings' => Screen::SETTINGS === $screen ) );
+			View::show( 'admin/header', array( 'screen' => $screen ) );
 		}
 	}
 }

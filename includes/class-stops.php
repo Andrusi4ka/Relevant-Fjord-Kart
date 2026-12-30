@@ -12,11 +12,14 @@ defined( 'ABSPATH' ) || exit;
 class Stops {
 
 	/** The fields of a stop; each is stored as "_fjk_" and its name. */
-	const FIELDS = array( 'tekst', 'tur', 'via', 'rute', 'lat', 'lon', 'knapp', 'lenke', 'fane' );
+	const FIELDS = array( 'tekst', 'tur', 'via', 'rute', 'lat', 'lon', 'knapp', 'lenke', 'fane', 'skjult' );
 
-	/** @return \WP_Post[] Published stops in their order. */
-	public static function published() {
-		return get_posts(
+	/**
+	 * @param bool $all Also those only shown in the maps of the tours.
+	 * @return \WP_Post[] Published stops in their order.
+	 */
+	public static function published( $all = false ) {
+		$stops = get_posts(
 			array(
 				'post_type'   => Stop_Type::TYPE,
 				'post_status' => 'publish',
@@ -25,6 +28,17 @@ class Stops {
 					'menu_order' => 'ASC',
 					'title'      => 'ASC',
 				),
+			)
+		);
+		if ( $all ) {
+			return $stops;
+		}
+		return array_values(
+			array_filter(
+				$stops,
+				function ( $stop ) {
+					return '1' !== get_post_meta( $stop->ID, '_fjk_skjult', true );
+				}
 			)
 		);
 	}

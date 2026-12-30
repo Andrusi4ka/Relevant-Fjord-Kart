@@ -8,6 +8,7 @@
 namespace Relevant\FjordKart\Admin;
 
 use Relevant\FjordKart\Assets;
+use Relevant\FjordKart\Language;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,6 +18,8 @@ class Admin_Assets {
 	const PARTS = array(
 		Screen::LIST_VIEW => array( array( 'list' ), array() ),
 		Screen::EDITOR    => array( array( 'editor' ), array( 'picker-map', 'picker', 'unsaved' ) ),
+		Screen::TOURS     => array( array( 'list' ), array() ),
+		Screen::TOUR      => array( array( 'editor', 'tour' ), array( 'picker-map', 'route-finder', 'tour-stops', 'tour-map', 'tour-editor', 'unsaved' ) ),
 		Screen::SETTINGS  => array( array( 'settings', 'design-fields' ), array( 'shortcode-builder', 'color', 'design', 'button', 'sizes', 'parts', 'color-picker', 'unsaved' ) ),
 	);
 
@@ -30,6 +33,12 @@ class Admin_Assets {
 			return;
 		}
 		list( $styles, $scripts ) = self::PARTS[ $screen ];
+		$texts = 'window.relevantFjordKart.t = ( function ( texts ) { return ( text ) => texts[ text ] || text; }( ' . wp_json_encode( (object) Language::texts() ) . ' ) );';
+		wp_add_inline_script( Assets::handle( 'geometry' ), $texts, 'before' );
+		if ( Screen::TOUR === $screen ) {
+			wp_enqueue_script( Assets::handle( 'north' ) );
+			wp_enqueue_script( Assets::handle( 'tours' ) );
+		}
 		array_map( array( __CLASS__, 'style' ), array_merge( array( 'header' ), $styles ) );
 		array_map( array( __CLASS__, 'script' ), array_merge( array( 'header', 'copy' ), $scripts ) );
 	}

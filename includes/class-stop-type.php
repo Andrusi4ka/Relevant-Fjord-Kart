@@ -42,7 +42,7 @@ class Stop_Type {
 	}
 
 	/** Every action on a stop needs the plugin's own capability. */
-	private static function capabilities() {
+	public static function capabilities() {
 		$actions = array(
 			'edit_posts',
 			'edit_others_posts',
@@ -65,21 +65,21 @@ class Stop_Type {
 
 	private static function labels() {
 		return array(
-			'name'                  => 'Stoppesteder',
-			'singular_name'         => 'Stoppested',
+			'name'                  => __( 'Stoppesteder', 'relevant-fjord-kart' ),
+			'singular_name'         => __( 'Stoppested', 'relevant-fjord-kart' ),
 			'menu_name'             => 'Fjord Kart',
-			'add_new'               => 'Legg til nytt',
-			'add_new_item'          => 'Legg til stoppested',
-			'new_item'              => 'Nytt stoppested',
-			'edit_item'             => 'Rediger stoppested',
-			'all_items'             => 'Stoppesteder',
-			'search_items'          => 'Søk i stoppesteder',
-			'not_found'             => 'Ingen stoppesteder ennå.',
-			'featured_image'        => 'Bilde',
-			'set_featured_image'    => 'Velg bilde',
-			'remove_featured_image' => 'Fjern bilde',
-			'use_featured_image'    => 'Bruk som bilde',
-			'attributes'            => 'Rekkefølge',
+			'add_new'               => __( 'Legg til nytt', 'relevant-fjord-kart' ),
+			'add_new_item'          => __( 'Legg til stoppested', 'relevant-fjord-kart' ),
+			'new_item'              => __( 'Nytt stoppested', 'relevant-fjord-kart' ),
+			'edit_item'             => __( 'Rediger stoppested', 'relevant-fjord-kart' ),
+			'all_items'             => __( 'Stoppesteder', 'relevant-fjord-kart' ),
+			'search_items'          => __( 'Søk i stoppesteder', 'relevant-fjord-kart' ),
+			'not_found'             => __( 'Ingen stoppesteder ennå.', 'relevant-fjord-kart' ),
+			'featured_image'        => __( 'Bilde', 'relevant-fjord-kart' ),
+			'set_featured_image'    => __( 'Velg bilde', 'relevant-fjord-kart' ),
+			'remove_featured_image' => __( 'Fjern bilde', 'relevant-fjord-kart' ),
+			'use_featured_image'    => __( 'Bruk som bilde', 'relevant-fjord-kart' ),
+			'attributes'            => __( 'Rekkefølge', 'relevant-fjord-kart' ),
 		);
 	}
 }

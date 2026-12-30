@@ -15,10 +15,13 @@ class Assets {
 	const SCRIPTS = array(
 		'coast'    => array( 'data/kart-kyst.js', array() ),
 		'routes'   => array( 'data/kart-ruter.js', array() ),
+		'north'    => array( 'data/kart-nord.js', array( 'coast', 'routes' ) ),
+		'tours'    => array( 'data/kart-turer.js', array( 'routes' ) ),
 		'geometry' => array( 'js/map/geometry.js', array( 'coast', 'routes' ) ),
 		'labels'   => array( 'js/map/labels.js', array( 'geometry' ) ),
 		'journey'  => array( 'js/map/journey.js', array( 'geometry' ) ),
 		'map'      => array( 'js/map/map.js', array( 'labels', 'journey' ) ),
+		'tour-map' => array( 'js/map/tour-map.js', array( 'north', 'tours', 'map' ) ),
 	);
 
 	public static function init() {
@@ -28,6 +31,7 @@ class Assets {
 
 	public static function register() {
 		wp_register_style( self::handle( 'map' ), self::url( 'css/map.css' ), array(), RELEVANT_FJORD_KART_VERSION );
+		wp_register_style( self::handle( 'tours' ), self::url( 'css/tours.css' ), array( self::handle( 'map' ) ), RELEVANT_FJORD_KART_VERSION );
 		foreach ( self::SCRIPTS as $name => $script ) {
 			wp_register_script( self::handle( $name ), self::url( $script[0] ), array_map( array( __CLASS__, 'handle' ), $script[1] ), RELEVANT_FJORD_KART_VERSION, true );
 		}
@@ -39,11 +43,19 @@ class Assets {
 		if ( $post && has_shortcode( $post->post_content, Shortcode::TAG ) ) {
 			wp_enqueue_style( self::handle( 'map' ) );
 		}
+		if ( $post && has_shortcode( $post->post_content, Tour_Shortcode::TAG ) ) {
+			wp_enqueue_style( self::handle( 'tours' ) );
+		}
 	}
 
 	public static function enqueue_map() {
 		wp_enqueue_style( self::handle( 'map' ) );
 		wp_enqueue_script( self::handle( 'map' ) );
+	}
+
+	public static function enqueue_tours() {
+		wp_enqueue_style( self::handle( 'tours' ) );
+		wp_enqueue_script( self::handle( 'tour-map' ) );
 	}
 
 	/**

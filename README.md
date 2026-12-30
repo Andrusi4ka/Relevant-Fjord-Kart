@@ -16,6 +16,7 @@ An interactive sea map of Sunnhordland, Norway, for WordPress: choose a stop, an
 
 1. Install `relevant-fjord-kart.zip` from the [latest release](https://github.com/Andrusi4ka/Relevant-Fjord-Kart/releases/latest).
 2. Put `[fjord_kart]` on a page. `bredde="full"` makes it full width, `start="langfoss"` opens it on a stop.
+   `[fjord_turer havn="leirvik" gruppe="turer" farge="lys"]` shows the tours from a harbour instead; `gruppe` and `farge` are optional.
 3. Edit the stops under **Fjord Kart**. A stop can have a button with its own text and link.
 4. Choose the colours, the height for each screen, the texts and the look of the button under **Fjord Kart → Innstillinger**. The guide, in Norwegian, is there too, under **Hjelp**.
 

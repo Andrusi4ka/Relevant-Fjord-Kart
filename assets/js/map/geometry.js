@@ -19,17 +19,20 @@
 		data.b.w + x * ( data.b.e - data.b.w ) / data.w,
 	];
 
-	ns.isInside = ( [ x, y ] ) => x >= 0 && y >= 0 && x <= data.w && y <= data.h;
+	/** The upper edge: 0, or above it when the coast to the north is loaded. */
+	const top = () => data.top || 0;
+
+	ns.isInside = ( [ x, y ] ) => x >= 0 && y >= top() && x <= data.w && y <= data.h;
 
 	/** The widest view with these proportions that has only map in it. */
-	ns.fullWidth = ( size ) => Math.min( data.w, data.h * size.w / size.h );
+	ns.fullWidth = ( size ) => Math.min( data.w, ( data.h - top() ) * size.w / size.h );
 
 	/** A view of this width around a point, moved so that it stays on the map. */
 	ns.viewAround = ( [ x, y ], width, size ) => {
 		const height = width * size.h / size.w;
 		return {
 			x: clamp( x - width / 2, 0, data.w - width ),
-			y: clamp( y - height / 2, 0, data.h - height ),
+			y: clamp( y - height / 2, top(), data.h - height ),
 			w: width,
 			h: height,
 		};

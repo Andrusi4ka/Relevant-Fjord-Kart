@@ -35,7 +35,7 @@
 		draw() {
 			const point = this.point();
 			this.map.draw( { zoom: this.zoom, middle: this.middle, point, route: this.route.value } );
-			this.status.textContent = point ? '' : this.problem();
+			this.status.textContent = point ? '' : ns.t( this.problem() );
 			this.zoomButtons.forEach( ( button ) => {
 				button.disabled = button.dataset.zoom > 0 ? this.zoom >= MAX_ZOOM : this.zoom <= 1;
 			} );

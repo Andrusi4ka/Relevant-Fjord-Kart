@@ -1,6 +1,6 @@
 /**
  * Innstillinger → Utseende: shows one part of the form at a time (Kart, Tekst,
- * Knapp). All of them are saved together. Without this file they all show.
+ * Knapp, Turer). All of them are saved together. Without this file they all show.
  */
 ( function () {
 	'use strict';

@@ -51,6 +51,15 @@ class Design {
 	/** Letters of the heading; '' leaves them to the theme. */
 	const CASES = array( '', 'normal', 'upper' );
 
+	/** How the list of tours is shown on smaller screens: setting => screen. */
+	const TOUR_TABS = array(
+		'tour_tabs_tablet' => 'tablet',
+		'tour_tabs_mobile' => 'mobile',
+	);
+
+	/** Buttons on as many lines as needed (the default), or one line to scroll. */
+	const TOUR_TABS_CHOICES = array( 'inline', 'scroll' );
+
 	/** @return array Every colour setting => its default. */
 	public static function color_settings() {
 		return self::COLORS + array( self::TABS => '' ) + Button::COLORS;
@@ -89,6 +98,10 @@ class Design {
 		}
 		$case          = isset( $value['case'] ) ? (string) $value['case'] : '';
 		$clean['case'] = in_array( $case, self::CASES, true ) ? $case : '';
+		foreach ( array_keys( self::TOUR_TABS ) as $name ) {
+			$choice         = isset( $value[ $name ] ) ? (string) $value[ $name ] : '';
+			$clean[ $name ] = in_array( $choice, self::TOUR_TABS_CHOICES, true ) ? $choice : self::TOUR_TABS_CHOICES[0];
+		}
 		return $clean + Button::sanitize( $value );
 	}
 
@@ -125,6 +138,20 @@ class Design {
 		$classes = $design['case'] ? array( 'fjk-case-' . $design['case'] ) : array();
 		foreach ( array_keys( self::chosen_sizes( $design ) ) as $name ) {
 			$classes[] = 'fjk-has-' . $name;
+		}
+		return $classes;
+	}
+
+	/**
+	 * @param array $design See get().
+	 * @return string[] Classes of the tours: fjk-tablet-scroll, fjk-mobile-scroll.
+	 */
+	public static function tour_classes( $design ) {
+		$classes = array();
+		foreach ( self::TOUR_TABS as $name => $screen ) {
+			if ( 'scroll' === $design[ $name ] ) {
+				$classes[] = 'fjk-' . $screen . '-scroll';
+			}
 		}
 		return $classes;
 	}

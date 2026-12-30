@@ -13,7 +13,7 @@
 	// How wide the preview is on each, px.
 	const WIDTHS = { '': 1400, _tablet: 820, _mobile: 375 };
 	// What the page has when no size is chosen.
-	const UNSET = { height: '640', heading: '24', body: 'Tema' };
+	const UNSET = { height: '640', heading: '24', body: window.relevantFjordKart.t( 'Tema' ) };
 	const preview = document.querySelector( '.fjka-preview' );
 	const map = preview.querySelector( '.fjk' );
 	const fields = [ ...form.querySelectorAll( '[data-size]' ) ];

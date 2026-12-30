@@ -24,9 +24,9 @@
 	}
 
 	function tell( button, isCopied ) {
-		button.textContent = isCopied ? 'Kopiert' : 'Marker og kopier';
+		button.textContent = window.relevantFjordKart.t( isCopied ? 'Kopiert' : 'Marker og kopier' );
 		setTimeout( () => {
-			button.textContent = 'Kopier';
+			button.textContent = window.relevantFjordKart.t( 'Kopier' );
 		}, 2000 );
 	}
 

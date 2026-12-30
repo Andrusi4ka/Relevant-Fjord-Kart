@@ -28,6 +28,7 @@ class Settings_Page {
 		'kortkode' => 'Kortkode',
 		'tilgang'  => 'Tilgang',
 		'hjelp'    => 'Hjelp',
+		'sprak'    => 'Språk / Мова',
 	);
 
 	public static function init() {
@@ -36,7 +37,7 @@ class Settings_Page {
 	}
 
 	public static function menu() {
-		add_submenu_page( 'edit.php?post_type=' . Stop_Type::TYPE, 'Fjord Kart: Innstillinger', 'Innstillinger', Access::CAPABILITY, self::PAGE, array( __CLASS__, 'render' ) );
+		add_submenu_page( 'edit.php?post_type=' . Stop_Type::TYPE, 'Fjord Kart: ' . __( 'Innstillinger', 'relevant-fjord-kart' ), __( 'Innstillinger', 'relevant-fjord-kart' ), Access::CAPABILITY, self::PAGE, array( __CLASS__, 'render' ) );
 	}
 
 	/** Saved by options.php, which checks the nonce and manage_options. */
@@ -57,7 +58,7 @@ class Settings_Page {
 		if ( ! current_user_can( Access::CAPABILITY ) ) {
 			return;
 		}
-		echo '<div class="wrap fjka-help"><h1>Innstillinger</h1>';
+		echo '<div class="wrap fjka-help"><h1>' . esc_html__( 'Innstillinger', 'relevant-fjord-kart' ) . '</h1>';
 		settings_errors();
 		$tab = self::current_tab();
 		View::show( 'admin/settings-tabs', array( 'tabs' => self::tabs(), 'current' => $tab ) );
@@ -73,6 +74,9 @@ class Settings_Page {
 				break;
 			case 'tilgang':
 				View::show( 'admin/settings-roles' );
+				break;
+			case 'sprak':
+				View::show( 'admin/settings-language' );
 				break;
 			case 'hjelp':
 				View::show( 'admin/settings-help' );

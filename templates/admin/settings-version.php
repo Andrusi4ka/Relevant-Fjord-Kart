@@ -9,6 +9,6 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <section>
-	<h2>Versjon</h2>
-	<p>Du bruker versjon <?php echo esc_html( RELEVANT_FJORD_KART_VERSION ); ?>. <button type="button" class="button-link" data-news-open>Se hva som er nytt</button></p>
+	<h2><?php esc_html_e( 'Versjon', 'relevant-fjord-kart' ); ?></h2>
+	<p><?php esc_html_e( 'Du bruker versjon', 'relevant-fjord-kart' ); ?> <?php echo esc_html( RELEVANT_FJORD_KART_VERSION ); ?>. <button type="button" class="button-link" data-news-open><?php esc_html_e( 'Se hva som er nytt', 'relevant-fjord-kart' ); ?></button></p>
 </section>

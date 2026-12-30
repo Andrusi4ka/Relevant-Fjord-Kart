@@ -13,9 +13,12 @@ class Plugin {
 
 	public static function init() {
 		Access::init();
+		Language::init();
 		Stop_Type::init();
+		Tour_Type::init();
 		Assets::init();
 		Shortcode::init();
+		Tour_Shortcode::init();
 		Updates::init();
 		if ( is_admin() ) {
 			Admin\Admin::init();
@@ -26,5 +29,6 @@ class Plugin {
 	public static function activate() {
 		Version::remember_first();
 		Seeder::run();
+		Tour_Seeder::run();
 	}
 }

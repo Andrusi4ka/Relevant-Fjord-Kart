@@ -39,10 +39,10 @@ class Stop_List {
 	public static function columns( $columns ) {
 		unset( $columns['date'] );
 		$before = array_intersect_key( $columns, array( 'cb' => true ) );
-		return $before + array( 'fjk_bilde' => 'Bilde' ) + $columns + array(
-			'fjk_tur'   => 'Tur',
-			'fjk_kart'  => 'I kartet',
-			'fjk_order' => 'Rekkefølge',
+		return $before + array( 'fjk_bilde' => __( 'Bilde', 'relevant-fjord-kart' ) ) + $columns + array(
+			'fjk_tur'   => __( 'Tur', 'relevant-fjord-kart' ),
+			'fjk_kart'  => __( 'I kartet', 'relevant-fjord-kart' ),
+			'fjk_order' => __( 'Rekkefølge', 'relevant-fjord-kart' ),
 		);
 	}
 
@@ -64,7 +64,7 @@ class Stop_List {
 
 	private static function image( $id ) {
 		$image = get_the_post_thumbnail( $id, 'medium', array( 'alt' => '' ) );
-		echo $image ? wp_kses_post( $image ) : '<span class="fjka-noimg">Mangler</span>';
+		echo $image ? wp_kses_post( $image ) : '<span class="fjka-noimg">' . esc_html__( 'Mangler', 'relevant-fjord-kart' ) . '</span>';
 	}
 
 	private static function tour( $id ) {
@@ -74,13 +74,17 @@ class Stop_List {
 
 	private static function state( $id ) {
 		$fields = Stops::fields( $id );
+		if ( '1' === $fields['skjult'] ) {
+			echo '<span class="fjka-state is-point">' . esc_html__( 'Bare i turkartene', 'relevant-fjord-kart' ) . '</span>';
+			return;
+		}
 		if ( ! Stops::is_placed( $fields ) ) {
-			echo '<span class="fjka-state is-missing">Mangler plassering</span>';
+			echo '<span class="fjka-state is-missing">' . esc_html__( 'Mangler plassering', 'relevant-fjord-kart' ) . '</span>';
 			return;
 		}
 		echo Map_Area::known_route( $fields['rute'] )
-			? '<span class="fjka-state is-route">Punkt og rutelinje</span>'
-			: '<span class="fjka-state is-point">Bare punkt</span>';
+			? '<span class="fjka-state is-route">' . esc_html__( 'Punkt og rutelinje', 'relevant-fjord-kart' ) . '</span>'
+			: '<span class="fjka-state is-point">' . esc_html__( 'Bare punkt', 'relevant-fjord-kart' ) . '</span>';
 	}
 
 	private static function place( $id ) {

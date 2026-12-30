@@ -8,6 +8,7 @@
 namespace Relevant\FjordKart\Admin;
 
 use Relevant\FjordKart\Stop_Type;
+use Relevant\FjordKart\Tour_Type;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,6 +17,8 @@ class Screen {
 	const LIST_VIEW = 'list';
 	const EDITOR    = 'edit';
 	const SETTINGS  = 'settings';
+	const TOURS     = 'tours';
+	const TOUR      = 'tour';
 
 	/** @return string One of the above, or '' on any other screen. */
 	public static function current() {
@@ -26,19 +29,27 @@ class Screen {
 		if ( false !== strpos( $screen->id, Settings_Page::PAGE ) ) {
 			return self::SETTINGS;
 		}
-		if ( Stop_Type::TYPE !== $screen->post_type ) {
-			return '';
-		}
 		$views = array(
-			'edit' => self::LIST_VIEW,
-			'post' => self::EDITOR,
+			Stop_Type::TYPE => array(
+				'edit' => self::LIST_VIEW,
+				'post' => self::EDITOR,
+			),
+			Tour_Type::TYPE => array(
+				'edit' => self::TOURS,
+				'post' => self::TOUR,
+			),
 		);
-		return isset( $views[ $screen->base ] ) ? $views[ $screen->base ] : '';
+		return isset( $views[ $screen->post_type ][ $screen->base ] ) ? $views[ $screen->post_type ][ $screen->base ] : '';
 	}
 
 	/** @return string */
 	public static function list_url() {
 		return admin_url( 'edit.php?post_type=' . Stop_Type::TYPE );
+	}
+
+	/** @return string */
+	public static function tours_url() {
+		return admin_url( 'edit.php?post_type=' . Tour_Type::TYPE );
 	}
 
 	/** @return string */

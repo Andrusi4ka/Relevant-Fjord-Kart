@@ -87,10 +87,10 @@ class Button {
 	/**
 	 * @param array $fields See Stops::fields().
 	 * @param array $design See Design::get().
-	 * @return string HTML, '' without both a text and a link.
+	 * @return string HTML, '' without a text. The link can come later: until then the button leads nowhere.
 	 */
 	public static function render( $fields, $design ) {
-		if ( '' === $fields['knapp'] || '' === esc_url( $fields['lenke'] ) ) {
+		if ( '' === $fields['knapp'] ) {
 			return '';
 		}
 		return View::get(

@@ -20,7 +20,7 @@ class Plugin_Row {
 	 * @return array
 	 */
 	public static function links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( Screen::settings_url() ) . '">Innstillinger</a>' );
+		array_unshift( $links, '<a href="' . esc_url( Screen::settings_url() ) . '">' . esc_html__( 'Innstillinger', 'relevant-fjord-kart' ) . '</a>' );
 		return $links;
 	}
 }

@@ -16,6 +16,9 @@ class Map_Area {
 	const WEST  = 4.92;
 	const EAST  = 6.40;
 
+	/** The maps of the tours reach further north (assets/data/kart-nord.js). */
+	const TOURS_NORTH = 60.125;
+
 	/** @return array key => name */
 	public static function routes() {
 		return array(
@@ -26,6 +29,15 @@ class Map_Area {
 			'portsteingard' => 'Port Steingard',
 			'engesund'      => 'Engesund Visningssenter',
 		);
+	}
+
+	/** @return array key => name, of the lines drawn for the tours, and those above. */
+	public static function tour_routes() {
+		$names = array();
+		foreach ( require RELEVANT_FJORD_KART_DIR . 'data/turer.php' as $tour ) {
+			$names[ $tour['rute'] ] = Tours::HARBOURS[ $tour['havn'] ] . ': ' . $tour['navn'];
+		}
+		return $names + self::routes();
 	}
 
 	/**

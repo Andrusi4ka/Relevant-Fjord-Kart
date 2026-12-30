@@ -53,8 +53,8 @@
 	}
 
 	function addDefault( field, app ) {
-		const button = Object.assign( document.createElement( 'input' ), { type: 'button', className: 'pcr-clear', value: 'Standard' } );
-		button.setAttribute( 'aria-label', 'Tilbake til standardfargen' );
+		const button = Object.assign( document.createElement( 'input' ), { type: 'button', className: 'pcr-clear', value: ns.t( 'Standard' ) } );
+		button.setAttribute( 'aria-label', ns.t( 'Tilbake til standardfargen' ) );
 		button.addEventListener( 'click', () => {
 			choose( field, field.input.dataset.default );
 			sync( field );
@@ -79,7 +79,7 @@
 		if ( ! window.EyeDropper ) {
 			return;
 		}
-		const button = Object.assign( document.createElement( 'button' ), { type: 'button', className: 'fjka-pipette', title: 'Hent farge fra skjermen', innerHTML: PIPETTE } );
+		const button = Object.assign( document.createElement( 'button' ), { type: 'button', className: 'fjka-pipette', title: ns.t( 'Hent farge fra skjermen' ), innerHTML: PIPETTE } );
 		button.setAttribute( 'aria-label', button.title );
 		button.addEventListener( 'click', () => pickFromScreen( field ) );
 		const lineBreak = Object.assign( document.createElement( 'span' ), { className: 'fjka-break' } );

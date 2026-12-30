@@ -39,11 +39,15 @@ class Color_Picker {
 		wp_enqueue_script( Assets::handle( 'pickr' ), Assets::url( 'vendor/pickr/pickr.min.js' ), array(), self::VERSION, true );
 	}
 
+	private static function translated( $text ) {
+		return translate( $text, 'relevant-fjord-kart' );
+	}
+
 	/** @return array For assets/js/admin/color-picker.js. */
 	public static function config() {
 		return array(
 			'colors' => Palette::colors(),
-			'texts'  => self::TEXTS,
+			'texts'  => array_map( array( __CLASS__, 'translated' ), self::TEXTS ),
 		);
 	}
 }

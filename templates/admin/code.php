@@ -8,4 +8,4 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<span class="fjka-code"><code><?php echo esc_html( $view['code'] ); ?></code><button type="button" data-copy="<?php echo esc_attr( $view['code'] ); ?>" aria-label="<?php echo esc_attr( 'Kopier ' . $view['code'] ); ?>">Kopier</button></span>
+<span class="fjka-code"><code><?php echo esc_html( $view['code'] ); ?></code><button type="button" data-copy="<?php echo esc_attr( $view['code'] ); ?>" aria-label="<?php echo esc_attr( __( 'Kopier', 'relevant-fjord-kart' ) . ' ' . $view['code'] ); ?>"><?php esc_html_e( 'Kopier', 'relevant-fjord-kart' ); ?></button></span>
