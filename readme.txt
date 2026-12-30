@@ -4,7 +4,7 @@ Tags: map, boat, routes, norway, shortcode
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,7 @@ Fjord Kart viser et kart over kysten i Sunnhordland. Gjesten velger et stoppeste
 
 * Sett inn kartet med kortkoden `[fjord_kart]`. Velg bredde og startsted under Fjord Kart → Innstillinger.
 * Rediger stoppestedene i admin: bilde, tekst, tur, rutelinje og plassering. Klikk i kartet for å flytte punktet.
+* Legg til en knapp på hvert stoppested, for eksempel til bestilling, og velg stil, form, størrelse, ikon og farger.
 * Velg farger (også gjennomsiktige), bokstaver og tekststørrelse for datamaskin, nettbrett og mobil, med forhåndsvisning.
 * Velg hvilke roller som har tilgang.
 * Kartet ligger i utvidelsen. Det trenger ingen nøkkel og henter ingenting fra andre nettsteder.
@@ -40,6 +41,13 @@ Oppdateringer kommer fra GitHub og vises under Utvidelser som vanlig. Bruker [Pl
 Stoppestedene, innstillingene og alt annet utvidelsen har lagret i databasen, blir slettet. Bildene blir liggende i mediebiblioteket. Hvis du bare deaktiverer den, slettes ingenting.
 
 == Changelog ==
+
+= 1.5.0 =
+* Knapp: Hvert stoppested kan ha en knapp med egen tekst og lenke, også til en ny fane.
+* Velg stil, form, størrelse, ikon og farger for knappen under Innstillinger, med forhåndsvisning.
+* Velg hvor høyt kartet skal være på datamaskin, nettbrett og mobil.
+* Innstillinger er delt i faner, så det er lettere å finne fram.
+* Kart uten egne valg ser ut som før.
 
 = 1.4.0 =
 * Utseende: Velg farger for sjø, land, rute, båt, tekst og bakgrunnen i fanene under Innstillinger, med forhåndsvisning.

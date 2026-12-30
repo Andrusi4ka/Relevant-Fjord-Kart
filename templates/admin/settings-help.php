@@ -37,6 +37,7 @@ defined( 'ABSPATH' ) || exit;
 			<dt>Tekst</dt><dd>Teksten under bildet.</dd>
 			<dt>Navn på turen</dt><dd>Vises som «Turen heter …».</dd>
 			<dt>Rutebeskrivelse</dt><dd>Ruten med ord, for eksempel «Leirvik – Røyksund – Espevær – Leirvik».</dd>
+			<dt>Knapp</dt><dd>Tekst og lenke for knappen under teksten. Uten begge deler vises ingen knapp.</dd>
 			<dt>Rutelinje i kartet</dt><dd>Linjen som tegnes når stedet er valgt.</dd>
 			<dt>Breddegrad og lengdegrad</dt><dd>Hvor punktet står. Fylles ut når du klikker i kartet.</dd>
 			<dt>Bilde</dt><dd>Bildet ved siden av kartet. Bruk helst et liggende bilde.</dd>

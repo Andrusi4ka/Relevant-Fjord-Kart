@@ -30,7 +30,7 @@ $style   = Design::style( $view['design'] );
 		<div class="fjk-cards" aria-live="polite">
 			<?php
 			foreach ( $view['stops'] as $i => $stop ) {
-				View::show( 'card', array( 'stop' => $stop, 'is_active' => $i === $view['active'] ) );
+				View::show( 'card', array( 'stop' => $stop, 'is_active' => $i === $view['active'], 'design' => $view['design'] ) );
 			}
 			?>
 		</div>

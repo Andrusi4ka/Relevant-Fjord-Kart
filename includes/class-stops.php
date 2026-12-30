@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 class Stops {
 
 	/** The fields of a stop; each is stored as "_fjk_" and its name. */
-	const FIELDS = array( 'tekst', 'tur', 'via', 'rute', 'lat', 'lon' );
+	const FIELDS = array( 'tekst', 'tur', 'via', 'rute', 'lat', 'lon', 'knapp', 'lenke', 'fane' );
 
 	/** @return \WP_Post[] Published stops in their order. */
 	public static function published() {

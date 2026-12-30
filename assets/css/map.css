@@ -9,7 +9,9 @@
 .fjk .fjk-tabs button::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: var(--fjk-tabs-text, var(--fjk-fjord)); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
 .fjk .fjk-tabs button[aria-pressed="true"]::after, .fjk .fjk-tabs button:hover::after { transform: none; }
 .fjk :focus-visible { outline: 3px solid var(--fjk-accent); outline-offset: -4px; }
-.fjk .fjk-body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 31cqi, 460px); min-height: 640px; }
+.fjk .fjk-body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 31cqi, 460px);
+  /* No taller than 1.12 times the map's width (but 640px as ever), or the ends of the longest route would be outside. */
+  min-height: min(var(--fjk-tall, 640px), max(640px, 1.12 * (100cqi - clamp(320px, 31cqi, 460px)))); }
 .fjk .fjk-chart { position: relative; overflow: hidden; background: var(--fjk-sea); }
 .fjk .fjk-chart > svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .fjk-shore { fill: none; stroke: var(--fjk-shore); stroke-linejoin: round; }
@@ -44,25 +46,45 @@
 .fjk .fjk-text p:last-child { margin: 0; }
 .fjk .fjk-route { font-size: .92em; color: var(--fjk-fjord); }
 .fjk .fjk-route b { display: block; color: var(--fjk-deep); font-weight: 600; }
+/* The button of a stop, as in Relevant Slider. Its letters are those of the theme's buttons, when the theme has them as variables. */
+.fjk .fjk-button-row { margin-top: 20px; line-height: 1.2; }
+.fjk .fjk-button.fjk-button { display: inline-flex; align-items: center; justify-content: center; gap: .6em; max-width: 100%; min-height: 42px; padding: 5px 20px; border: 0 solid var(--fjk-button-color, #0a2c42); border-radius: 0; background: var(--fjk-button-color, #0a2c42); box-shadow: none; color: var(--fjk-button-text, #fff); font-family: var(--btn-font-family, inherit); font-size: 13px; font-weight: var(--btn-font-weight, 600); line-height: 1.2; text-align: center; text-decoration: none; text-transform: var(--btn-transform, uppercase); overflow-wrap: anywhere; transition: color .25s, background-color .25s, border-color .25s; }
+.fjk .fjk-button.fjk-button:is(:hover, :focus-visible) { border-color: var(--fjk-button-color-hover, #1b5f86); background: var(--fjk-button-color-hover, #1b5f86); color: var(--fjk-button-text-hover, #fff); }
+.fjk .fjk-button.fjk-button:focus-visible { outline-offset: 2px; }
+.fjk .fjk-button .fjk-button-icon { flex: none; width: 1.35em; height: 1.35em; margin: 0; }
+.fjk .fjk-button.fjk-button--round { border-radius: 35px; }
+.fjk .fjk-button.fjk-button--rounded { border-radius: 5px; }
+.fjk .fjk-button.fjk-button--extra-small { min-height: 28px; padding: 5px 10px; font-size: 11px; }
+.fjk .fjk-button.fjk-button--small { min-height: 36px; padding: 5px 14px; font-size: 12px; }
+@media (min-width: 1025px) {
+  .fjk .fjk-button.fjk-button--large { min-height: 48px; padding: 5px 28px; font-size: 14px; }
+  .fjk .fjk-button.fjk-button--extra-large { min-height: 56px; padding: 5px 40px; font-size: 16px; }
+}
+.fjk .fjk-button.fjk-button--bordered { border-width: 2px; }
+.fjk .fjk-button.fjk-button--bordered:not(:hover, :focus-visible) { background: none; }
+.fjk .fjk-button.fjk-button--link { min-height: 0; padding: 0; border-bottom-width: 2px; background: none; }
 /* The sizes chosen under Innstillinger. A screen without its own has the larger screen's. */
+.fjk.fjk-has-height { --fjk-tall: var(--fjk-height); }
 .fjk.fjk-has-heading .fjk-text h3 { font-size: var(--fjk-heading); }
 .fjk.fjk-has-body .fjk-text p { font-size: var(--fjk-body); }
 .fjk.fjk-has-body .fjk-text .fjk-route { font-size: calc(var(--fjk-body) * .92); }
 @media (max-width: 1024px) {
+  .fjk.fjk-has-height-tablet { --fjk-tall: var(--fjk-height-tablet); }
   .fjk.fjk-has-heading-tablet .fjk-text h3 { font-size: var(--fjk-heading-tablet); }
   .fjk.fjk-has-body-tablet .fjk-text p { font-size: var(--fjk-body-tablet); }
   .fjk.fjk-has-body-tablet .fjk-text .fjk-route { font-size: calc(var(--fjk-body-tablet) * .92); }
 }
 @media (max-width: 767px) {
+  .fjk.fjk-has-height-mobile { --fjk-tall: var(--fjk-height-mobile); }
   .fjk.fjk-has-heading-mobile .fjk-text h3 { font-size: var(--fjk-heading-mobile); }
   .fjk.fjk-has-body-mobile .fjk-text p { font-size: var(--fjk-body-mobile); }
   .fjk.fjk-has-body-mobile .fjk-text .fjk-route { font-size: calc(var(--fjk-body-mobile) * .92); }
 }
 @container (max-width: 820px) {
   .fjk .fjk-body { display: block; min-height: 0; }
-  .fjk .fjk-chart { height: min(112cqi, 620px); }
+  .fjk .fjk-chart { height: min(112cqi, var(--fjk-tall, 620px)); }
   .fjk .fjk-tabs { gap: 20px; }
   .fjk .fjk-chart small { padding: 4px 8px; font-size: 11.5px; }
   .fjk .fjk-card img { flex: none; height: auto; aspect-ratio: 4 / 3; }
 }
-@media (prefers-reduced-motion: reduce) { .fjk .fjk-tabs button::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fjk .fjk-tabs button::after, .fjk .fjk-button.fjk-button { transition: none; } }

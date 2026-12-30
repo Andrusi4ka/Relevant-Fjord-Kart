@@ -7,6 +7,9 @@
 .fjka-form input, .fjka-form textarea, .fjka-side input, .fjka-side select { width: 100%; max-width: none; margin: 0; }
 .fjka-form input, .fjka-side input, .fjka-side select { min-height: 40px; }
 .fjka-form textarea { padding: 10px 12px; line-height: 1.6; }
+.fjka-form .fjka-button-more label { margin: 0; font-weight: 400; }
+.fjka-form .fjka-button-more input { width: 1rem; min-height: 0; margin: -2px 6px 0 0; }
+.fjka-form .fjka-button-more p { margin-top: 6px; }
 .fjka-place { display: grid; grid-template-columns: 270px minmax(0, 1fr); border-top: 1px solid var(--fjka-shore); }
 .fjka-side { display: grid; align-content: start; gap: 16px; padding: 20px; }
 .fjka-side h3 { margin: 0; color: var(--fjka-deep); font-size: 15px; }
@@ -34,5 +37,6 @@ html:not(.fjka-on) .fjka-place { grid-template-columns: 1fr; }
 }
 @media (max-width: 782px) {
 	.fjka-form { grid-template-columns: minmax(0, 1fr); }
+	.fjka-form .fjka-button-more input { width: 1.5625rem; }
 	.fjka-map { min-height: 360px; }
 }

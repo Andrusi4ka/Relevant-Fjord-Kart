@@ -41,6 +41,9 @@ class Stop_Saver {
 				'rute'  => Map_Area::known_route( sanitize_key( self::posted( 'rute' ) ) ),
 				'lat'   => self::coordinate( self::posted( 'lat' ) ),
 				'lon'   => self::coordinate( self::posted( 'lon' ) ),
+				'knapp' => sanitize_text_field( self::posted( 'knapp' ) ),
+				'lenke' => esc_url_raw( trim( self::posted( 'lenke' ) ) ),
+				'fane'  => '1' === self::posted( 'fane' ) ? '1' : '',
 			)
 		);
 	}

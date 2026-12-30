@@ -1,11 +1,12 @@
 <?php
 /**
- * One stop beside the map: stop (post), is_active (bool).
+ * One stop beside the map: stop (post), is_active (bool), design (Design::get()).
  *
  * @package Relevant_Fjord_Kart
  * @var array $view
  */
 
+use Relevant\FjordKart\Button;
 use Relevant\FjordKart\Map_Area;
 use Relevant\FjordKart\Stops;
 
@@ -29,5 +30,6 @@ $name   = get_the_title( $view['stop'] );
 				<?php echo esc_html( $fields['via'] ); ?>
 			</p>
 		<?php endif; ?>
+		<?php echo Button::render( $fields, $view['design'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in its template. ?>
 	</div>
 </div>

@@ -41,8 +41,9 @@ class Design {
 		'_mobile' => 'Mobil',
 	);
 
-	/** Text sizes in px: smallest and largest. 0 is "not chosen". */
+	/** Sizes in px, the map's height and the texts: smallest and largest. 0 is "not chosen". */
 	const SIZES = array(
+		'height'  => array( 250, 1200 ),
 		'heading' => array( 16, 48 ),
 		'body'    => array( 13, 24 ),
 	);
@@ -52,7 +53,7 @@ class Design {
 
 	/** @return array Every colour setting => its default. */
 	public static function color_settings() {
-		return self::COLORS + array( self::TABS => '' );
+		return self::COLORS + array( self::TABS => '' ) + Button::COLORS;
 	}
 
 	/** @return array Every size setting (heading, heading_tablet...) => its limits. */
@@ -66,7 +67,7 @@ class Design {
 		return $settings;
 	}
 
-	/** @return array The colours, the sizes and case. */
+	/** @return array The colours, the sizes, case and the look of the button. */
 	public static function get() {
 		return self::sanitize( get_option( self::OPTION, array() ) );
 	}
@@ -88,7 +89,7 @@ class Design {
 		}
 		$case          = isset( $value['case'] ) ? (string) $value['case'] : '';
 		$clean['case'] = in_array( $case, self::CASES, true ) ? $case : '';
-		return $clean;
+		return $clean + Button::sanitize( $value );
 	}
 
 	/**
@@ -108,7 +109,8 @@ class Design {
 		foreach ( self::chosen_sizes( $design ) as $name => $size ) {
 			$values[ $name ] = $size . 'px';
 		}
-		$style = '';
+		$values += Button::css_colors( $design );
+		$style   = '';
 		foreach ( $values as $name => $value ) {
 			$style .= '--fjk-' . $name . ':' . $value . ';';
 		}

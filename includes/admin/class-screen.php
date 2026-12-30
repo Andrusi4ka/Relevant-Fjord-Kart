@@ -46,8 +46,12 @@ class Screen {
 		return admin_url( 'post-new.php?post_type=' . Stop_Type::TYPE );
 	}
 
-	/** @return string */
-	public static function settings_url() {
-		return add_query_arg( 'page', Settings_Page::PAGE, self::list_url() );
+	/**
+	 * @param string $tab One of Settings_Page::TABS, '' for the first.
+	 * @return string
+	 */
+	public static function settings_url( $tab = '' ) {
+		$url = add_query_arg( 'page', Settings_Page::PAGE, self::list_url() );
+		return $tab ? add_query_arg( Settings_Page::TAB, $tab, $url ) : $url;
 	}
 }

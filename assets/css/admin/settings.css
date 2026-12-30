@@ -1,5 +1,16 @@
 /* Innstillinger. */
 .fjka-help { max-width: 980px; color: #29495b; }
+.fjka-help:has(.fjka-design) { max-width: 1400px; }
+.fjka-tabs { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; border-bottom: 1px solid var(--fjka-shore); }
+.fjka-tabs a { margin-bottom: -1px; padding: 12px 0; border-bottom: 3px solid transparent; color: var(--fjka-muted); font-size: 14px; font-weight: 600; text-decoration: none; }
+.fjka-tabs a:hover { color: var(--fjka-deep); border-color: var(--fjka-sea); }
+.fjka-tabs a[aria-current] { color: var(--fjka-deep); border-color: var(--fjka-fjord); }
+.fjka-tabs a:focus-visible, .fjka-parts button:focus-visible { outline: 3px solid var(--fjka-fjord); outline-offset: 2px; box-shadow: none; }
+.fjka-parts { display: flex; gap: 4px; padding: 4px; border-radius: 8px; background: var(--fjka-shallow); }
+.fjka-parts[hidden] { display: none; }
+.fjka-parts button { flex: 1; min-height: 36px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--fjka-deep); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.fjka-parts button:hover { background: rgb(255 255 255 / .6); }
+.fjka-parts button[aria-selected="true"] { background: var(--fjka-deep); color: #fff; }
 .fjka-help section { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px 40px; padding: 28px 0; border-bottom: 1px solid var(--fjka-shore); }
 .fjka-help section:last-child { border: 0; }
 .fjka-help h2 { margin: 0; color: var(--fjka-deep); font-size: 17px; line-height: 1.4; }
@@ -9,7 +20,7 @@
 .fjka-help p + dl { margin-top: 18px; }
 .fjka-help dt { color: var(--fjka-deep); font-weight: 600; }
 .fjka-help dl code { background: var(--fjka-shallow); color: var(--fjka-deep); }
-.fjka-help section.fjka-builder { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0; margin-top: 16px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #fff; }
+.fjka-help section.fjka-builder { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0; margin-top: 28px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #fff; }
 .fjka-builder > div { display: grid; align-content: center; gap: 16px; padding: 28px; }
 .fjka-builder > .fjka-result { justify-items: center; background: var(--fjka-shallow); }
 .fjka-result code { font-size: 15px; padding: 14px 16px; }
@@ -23,18 +34,41 @@
 .fjka-color, .fjka-case { display: flex; align-items: center; gap: 12px; }
 .fjka-color > span, .fjka-case span { flex: 1; }
 .fjka-case select { width: 172px; min-height: 36px; margin: 0; }
-.fjka-design h2 + p { margin-top: 8px; }
 .fjka-size-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
 .fjka-size input { width: 100%; min-height: 36px; margin: 0; }
 .fjka-size input[hidden] { display: none; }
+.fjka-help .fjka-button .description { font-size: 13px; }
+.fjka-choice > span { display: block; margin-bottom: 6px; }
+.fjka-choice[hidden], .fjka-case[hidden] { display: none; }
+.fjka-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fjka-tiles.has-icons { grid-template-columns: repeat(7, 1fr); }
+.fjka-tiles label { position: relative; display: grid; place-items: center; min-height: 52px; border: 1px solid #c3c4c7; border-radius: 4px; background: #fff; cursor: pointer; }
+.fjka-tiles.has-icons label { min-height: 40px; }
+.fjka-tiles label:hover { border-color: #2c3338; }
+.fjka-tiles label:has(:checked) { border-color: var(--wp-admin-theme-color, #2271b1); box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1); }
+.fjka-tiles label:has(:focus-visible) { outline: 2px solid var(--wp-admin-theme-color, #2271b1); outline-offset: 2px; }
+.fjka-tiles input { position: absolute; opacity: 0; }
+.fjka-tiles label > span { padding: 5px 10px; background: var(--fjka-deep); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.4; }
+.fjka-tiles .is-bordered { background: none; box-shadow: inset 0 0 0 2px var(--fjka-deep); color: var(--fjka-deep); }
+.fjka-tiles .is-link { padding: 0 0 2px; border-bottom: 2px solid; background: none; color: var(--fjka-deep); }
+.fjka-tiles .is-rounded { border-radius: 5px; }
+.fjka-tiles .is-round { border-radius: 20px; }
+.fjka-tiles.has-icons label > span { display: flex; padding: 0; background: none; color: var(--fjka-deep); }
+.fjka-tiles svg { width: 20px; height: 20px; }
+/* The preview of a smaller screen has its size, whatever the window is. */
+.fjka-preview:not([data-screen=""]) .fjk .fjk-button:is(.fjk-button--large, .fjk-button--extra-large) { min-height: 42px; padding: 5px 20px; font-size: 13px; }
+.fjka-preview:not([data-screen=""]) .fjk .fjk-button.fjk-button--link { min-height: 0; padding: 0; }
 .fjka-preview > .fjka-devices { margin-bottom: 12px; }
-.fjka-preview[data-screen="_mobile"] .fjk { max-width: 375px; }
-.fjka-warnings { margin: 0; color: var(--fjka-error); font-weight: 600; }
+/* As wide as on the chosen screen, made smaller to fit (sizes.js). */
+.fjka-preview .fjk { width: var(--wide, 100%); zoom: var(--scale, 1); }
+.fjka-warnings { margin: 16px 0 0; color: var(--fjka-error); font-weight: 600; }
 .fjka-warnings:empty { display: none; }
 .fjka-help .fjka-actions { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
 .fjka-preview > p { margin-top: 10px; color: var(--fjka-muted); font-size: 13px; }
-.fjka-preview .fjk .fjk-chart { height: 380px; }
-.fjka-preview .fjk .fjk-card img { aspect-ratio: 16 / 7; min-height: 0; }
+/* It stays in sight beside a long part of the form. */
+@media (min-width: 1101px) {
+	.fjka-preview { position: sticky; top: 48px; max-height: calc(100vh - 64px); overflow-y: auto; }
+}
 
 @media (max-width: 1100px) {
 	.fjka-help section.fjka-design { grid-template-columns: minmax(0, 1fr); }

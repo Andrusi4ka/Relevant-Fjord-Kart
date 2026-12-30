@@ -1,5 +1,5 @@
 /**
- * Innstillinger → Utseende: a text size per screen. The device buttons choose
+ * Innstillinger → Utseende: a height and text sizes per screen. The device buttons choose
  * the screen, in every field and in the preview at once.
  */
 ( function () {
@@ -10,8 +10,10 @@
 		return;
 	}
 	const SCREENS = [ '', '_tablet', '_mobile' ];
+	// How wide the preview is on each, px.
+	const WIDTHS = { '': 1400, _tablet: 820, _mobile: 375 };
 	// What the page has when no size is chosen.
-	const UNSET = { heading: '24', body: 'Tema' };
+	const UNSET = { height: '640', heading: '24', body: 'Tema' };
 	const preview = document.querySelector( '.fjka-preview' );
 	const map = preview.querySelector( '.fjk' );
 	const fields = [ ...form.querySelectorAll( '[data-size]' ) ];
@@ -19,9 +21,9 @@
 
 	const input = ( field, screen ) => field.querySelector( `input[data-screen="${ screen }"]` );
 
-	/** @return {string} The size on a screen, '' when neither it nor a larger one has one. */
+	/** @return {string} The size on a screen, '' when neither it nor a larger one has one. One half typed does not count. */
 	function sizeOn( field, screen ) {
-		return SCREENS.slice( 0, SCREENS.indexOf( screen ) + 1 ).reduce( ( size, each ) => input( field, each ).value || size, '' );
+		return SCREENS.slice( 0, SCREENS.indexOf( screen ) + 1 ).reduce( ( size, each ) => ( input( field, each ).validity.valid && input( field, each ).value ) || size, '' );
 	}
 
 	/** An empty field shows the larger screen's size; a dot marks a screen with its own. */
@@ -42,6 +44,13 @@
 		map?.classList.remove( `fjk-has-${ name }-tablet`, `fjk-has-${ name }-mobile` );
 	}
 
+	/** The map as wide as on the chosen screen, made smaller to fit. */
+	function fit() {
+		const width = WIDTHS[ preview.dataset.screen ];
+		map?.style.setProperty( '--wide', `${ width }px` );
+		map?.style.setProperty( '--scale', Math.min( 1, preview.clientWidth / width ) );
+	}
+
 	function update() {
 		fields.forEach( showInherited );
 		fields.forEach( showInPreview );
@@ -49,6 +58,7 @@
 
 	function showScreen( screen ) {
 		preview.dataset.screen = screen;
+		fit();
 		buttons.forEach( ( button ) => button.setAttribute( 'aria-pressed', button.dataset.show === screen ) );
 		form.querySelectorAll( 'input[data-screen]' ).forEach( ( each ) => {
 			each.hidden = each.dataset.screen !== screen;
@@ -71,5 +81,6 @@
 		}
 	}, true );
 	form.addEventListener( 'input', update );
+	window.addEventListener( 'resize', fit );
 	showScreen( '' );
 }() );
